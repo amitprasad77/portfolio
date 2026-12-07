@@ -74,7 +74,7 @@
       if (!gate.isConnected || $(".welcome-caption", gate)) return;
       const caption = document.createElement("p");
       caption.className = "welcome-caption";
-      caption.textContent = "The exact time you visited Ankur";
+      caption.textContent = "The exact time you visited Amit";
       gate.appendChild(caption);
     }, 700);
 
@@ -1323,7 +1323,7 @@
     const button = $(".contact-copy");
     const status = $(".contact-copy-status");
     if (!button || !status) return;
-    const email = "ankur.business10@gmail.com";
+    const email = "amitprasad01042003@gmail.com";
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(email);
