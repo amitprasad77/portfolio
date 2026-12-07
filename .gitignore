@@ -1,0 +1,16 @@
+# Chat attachments and local scratch files
+.cloud-attachments/
+*.png
+!assets/**/*.png
+!media/**/*.png
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Local deploy bundle
+site.zip
+
+# Local server runtime
+.server.log
+.server.pid

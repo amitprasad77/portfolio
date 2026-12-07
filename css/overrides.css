@@ -1,0 +1,311 @@
+/* Replica glue: fills the gaps the original React runtime normally handles. */
+
+/* The original paints the character into canvases; we animate the serialized
+   WebP frame sequence through the poster image instead. */
+.character-canvas,
+.character-glow-layer {
+  display: none !important;
+}
+.character-poster {
+  opacity: 1;
+  transition: opacity .4s ease;
+}
+/* Soft rose bloom that the original paints into its glow canvas. */
+.character-stage::before {
+  content: "";
+  position: absolute;
+  inset: 16% 12% 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(48% 58% at 50% 58%, rgba(173, 82, 124, .34), rgba(173, 82, 124, .12) 52%, transparent 74%);
+  filter: blur(48px);
+}
+html[data-theme="dark"] .hero[data-character-theme="light"] .character-stage {
+  visibility: visible;
+}
+
+/* Canvas name treatment */
+.hero-name .tech-text-canvas { display: block; width: 100%; height: 100%; }
+.hero-name .tech-text { touch-action: none; }
+
+/* Target cursor */
+[data-target-cursor] {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+[data-target-cursor].is-visible { opacity: 1; }
+.tc-corner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border-style: solid;
+  border-color: #fff;
+  border-width: 2.3px 0 0 2.3px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.tc-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  will-change: transform;
+}
+html[data-target-cursor-active],
+html[data-target-cursor-active] * { cursor: none !important; }
+@media (hover: none), (pointer: coarse) {
+  [data-target-cursor] { display: none; }
+}
+
+/* JS-driven reveal states */
+html.js .experience-role h3.is-inview {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: opacity .6s cubic-bezier(.22, 1, .36, 1), transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+html.js .experience-role h3 {
+  transition: opacity .6s cubic-bezier(.22, 1, .36, 1), transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+.scroll-text-reveal-word { transition: opacity .25s linear; }
+
+/* Stack interactions */
+.stack-category { cursor: pointer; }
+.stack-rating.is-selected .stack-rating-track i { box-shadow: 0 0 0 1px color-mix(in srgb, var(--stack-accent) 55%, transparent); }
+.stack-entrance[data-entered="true"] { opacity: 1; }
+.stack-point {
+  transition: transform .9s cubic-bezier(.22, .72, .28, 1), opacity .5s ease;
+}
+
+/* Envelo cards get their entrance from JS */
+.envelo-card-position { transition: opacity .9s cubic-bezier(.22, 1, .36, 1), transform .9s cubic-bezier(.22, 1, .36, 1); will-change: opacity, transform; }
+
+/* Ghost inner reveal */
+.ghost-showcase-inner { transition: opacity .7s cubic-bezier(.22, 1, .36, 1), transform .7s cubic-bezier(.22, 1, .36, 1); }
+
+/* Reelical laptop screen */
+.reelical-demo { transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+
+/* GitHub tooltip positioning helper */
+.gh-calendar-card { position: relative; }
+.gh-day-tooltip { position: absolute; z-index: 6; }
+.gh-day.is-hovered, .gh-day:focus-visible { cursor: pointer; }
+
+/* Contact copy status */
+.contact-copy-status { min-height: 1.2em; }
+
+/* Dark mode character swap */
+html[data-theme="dark"] .character-stage > img.character-poster:not([data-dark-character-poster]) { opacity: 0 !important; }
+html[data-theme="dark"] .character-stage picture { display: block; }
+html[data-theme="dark"] .character-stage picture img { opacity: 1; }
+
+/* Gita dialog */
+.agita-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(20, 12, 16, .55);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.agita-overlay[data-open="true"] { opacity: 1; }
+.agita-card {
+  position: relative;
+  width: min(520px, 100%);
+  color: #43232c;
+  background: radial-gradient(120% 120% at 10% 0%, #fffaf2, #f6e7dd 55%, #efd9d2);
+  border: 1px solid rgba(139, 68, 89, .25);
+  border-radius: 28px;
+  padding: 38px 36px 30px;
+  box-shadow: 0 40px 90px -30px rgba(43, 20, 30, .55), inset 0 1px 0 #fff;
+  transform: translateY(18px) scale(.97);
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1);
+}
+.agita-overlay[data-open="true"] .agita-card { transform: none; }
+.agita-kicker { margin: 0 0 22px; font: 600 9px/1.4 var(--font-body), sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #a1677d; }
+.agita-sanskrit { margin: 0 0 18px; font-family: "Gita Sanskrit", "headingFont", serif; font-size: 22px; line-height: 1.7; color: #7a3d50; }
+.agita-verse { margin: 0 0 18px; font-family: var(--font-accent), Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.5; }
+.agita-meaning { margin: 0 0 28px; font-size: 13px; line-height: 1.8; color: #7c5c68; }
+.agita-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(139, 68, 89, .2);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #8b4459;
+  background: rgba(255, 255, 255, .6);
+  transition: background .2s;
+}
+.agita-close:hover { background: #fff; }
+html[data-theme="dark"] .agita-card { color: #eee8ec; background: radial-gradient(120% 120% at 10% 0%, #2a2229, #1d171d 60%, #171218); border-color: rgba(206, 144, 165, .22); }
+html[data-theme="dark"] .agita-sanskrit { color: #ce90a5; }
+html[data-theme="dark"] .agita-meaning { color: #b8a5b0; }
+html[data-theme="dark"] .agita-close { color: #ce90a5; background: rgba(255, 255, 255, .05); border-color: rgba(206, 144, 165, .25); }
+
+/* Keep content usable if scripts are blocked */
+html:not(.js) .reveal-word,
+html:not(.js) .fade-reveal { transform: none !important; opacity: 1 !important; }
+html:not(.js) .experience-role h3 { opacity: 1 !important; transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .character-poster { transition: none; }
+}
+
+/* Project grid replaces the bespoke product showcase sequence. */
+.shipping-showcase-sequence,
+.shipping-shortcuts { display: none !important; }
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 18px;
+  max-width: 1480px;
+  margin: 40px auto 0;
+  padding: 0 5%;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 26px 24px;
+  border-radius: 24px;
+  border: 1px solid #8b445920;
+  background: linear-gradient(158deg, #fff9fb, #f8eef2 55%, #f4e7ed);
+  box-shadow: 0 24px 60px -46px #8b4459;
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s;
+}
+.project-card:hover { transform: translateY(-4px); box-shadow: 0 32px 70px -44px #8b4459; }
+.project-card-index {
+  font: 600 9px/1 var(--font-body), sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #a88a95;
+}
+.project-card h3 { margin: 2px 0 0; font-size: 25px; letter-spacing: -.03em; color: #2a2327; }
+.project-card p { margin: 0; font-size: 14px; line-height: 1.7; color: #6f6570; }
+.project-card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: auto; padding-top: 16px; }
+.project-card-tags span {
+  font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+  color: #8b4459; background: #8b44590d; border: 1px solid #8b44591f;
+  border-radius: 20px; padding: 6px 10px;
+}
+.project-card-link { margin-left: auto; font-size: 11px; color: #8b4459; text-decoration: none; }
+.project-card-link:hover { text-decoration: underline; }
+
+html[data-theme="dark"] .project-card { border-color: #ffffff14; background: linear-gradient(158deg, #1c191f, #171519); }
+html[data-theme="dark"] .project-card h3 { color: #efe7ec; }
+html[data-theme="dark"] .project-card p { color: #a99fa8; }
+html[data-theme="dark"] .project-card-tags span { color: #ce90a5; border-color: #ffffff1a; background: #ffffff0a; }
+
+/* The contribution calendar and its numbers came from another profile. */
+.gh-summary { display: none !important; }
+
+/* Achievements section, built on the experience section's header rhythm. */
+.achievements-section {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 42px 5% 110px;
+  scroll-margin-top: 100px;
+  position: relative;
+}
+.achievements-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 7%;
+  margin-bottom: 62px;
+}
+.achievements-eyebrow {
+  color: #86808b;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  font-size: 10px;
+  font-weight: 550;
+}
+.achievements-header h2 {
+  color: #1e1c20;
+  letter-spacing: -.06em;
+  margin: 0;
+  font-size: clamp(52px, 6.25vw, 92px);
+  font-weight: 600;
+  line-height: 1.08;
+}
+.achievements-header h2 em {
+  color: var(--rose);
+  letter-spacing: -.035em;
+  font-size: 1.12em;
+}
+.achievements-introduction p {
+  color: #797582;
+  margin: 0 0 22px;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.75;
+}
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 26px 24px;
+  border-radius: 24px;
+  border: 1px solid #8b445920;
+  background: linear-gradient(158deg, #fff9fb, #f8eef2 55%, #f4e7ed);
+  box-shadow: 0 24px 60px -46px #8b4459;
+}
+.achievement-card-index {
+  margin: 0;
+  font: 600 9px/1.4 var(--font-body), sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #a8889a;
+}
+.achievement-card h3 {
+  margin: 2px 0 0;
+  font-size: 23px;
+  letter-spacing: -.03em;
+  line-height: 1.22;
+  color: #2a2327;
+}
+.achievement-card p:not(.achievement-card-index) {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #6f6570;
+}
+
+html[data-theme="dark"] .achievements-header h2 { color: #eee8ec; }
+html[data-theme="dark"] .achievement-card { border-color: #ffffff14; background: linear-gradient(158deg, #1c191f, #171519); }
+html[data-theme="dark"] .achievement-card h3 { color: #efe7ec; }
+html[data-theme="dark"] .achievement-card p:not(.achievement-card-index) { color: #a99fa8; }
+html[data-theme="dark"] .achievement-card-index { color: #ce90a5; }
+
+@media (max-width: 900px) {
+  .achievements-header { grid-template-columns: 1fr; align-items: start; gap: 26px; margin-bottom: 42px; }
+}
+
+/* Keep both name words inside their grid columns: the +11% canvas overhang was
+   clipping the last letter of a longer surname. */
+.hero-name .tech-text { width: 100%; left: 0; }
