@@ -319,3 +319,86 @@ html[data-theme="dark"] .achievement-card-index { color: #ce90a5; }
 /* Prevent the large proficiency title from overflowing behind the category list. */
 .stack-proficiency { overflow: hidden; }
 .stack-proficiency-title h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ------------------------------------------------------------------ */
+/* Fix gh-section layout after Works showcase removal                  */
+/* ------------------------------------------------------------------ */
+.gh-section {
+  position: relative;
+  z-index: 1;
+  clear: both;
+}
+.gh-repositories {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Shipping section no longer contains the tall showcase — reset its height */
+.shipping-section {
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.shipping-showcase-sequence { display: none !important; }
+#open-source {
+  position: relative;
+  z-index: 1;
+}
+.contact-netlify-form {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 5% 80px;
+}
+.netlify-contact-form {
+  background: linear-gradient(158deg, #fff9fb, #f8eef2 55%, #f4e7ed);
+  border: 1px solid #8b445920;
+  border-radius: 24px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ncf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.ncf-field { display: flex; flex-direction: column; gap: 7px; }
+.ncf-field label {
+  font-size: 11px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: #8b4459;
+}
+.ncf-field input,
+.ncf-field textarea {
+  background: #fff; border: 1px solid #8b445930; border-radius: 12px;
+  padding: 12px 16px; font-size: 14px; color: #2a2327; outline: none;
+  transition: border-color .2s; font-family: inherit; resize: vertical;
+}
+.ncf-field input:focus,
+.ncf-field textarea:focus { border-color: #8b4459; }
+.ncf-submit {
+  align-self: flex-start; background: #8b4459; color: #fff;
+  border: none; border-radius: 100px; padding: 13px 28px;
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.ncf-submit:hover { background: #6e3346; transform: translateY(-1px); }
+html[data-theme="dark"] .netlify-contact-form {
+  background: linear-gradient(158deg, #1c191f, #171519);
+  border-color: #ffffff14;
+}
+html[data-theme="dark"] .ncf-field input,
+html[data-theme="dark"] .ncf-field textarea {
+  background: #1a1720; border-color: #ffffff18; color: #efe7ec;
+}
+html[data-theme="dark"] .ncf-field input:focus,
+html[data-theme="dark"] .ncf-field textarea:focus { border-color: #ce90a5; }
+html[data-theme="dark"] .ncf-field label { color: #ce90a5; }
+@media (max-width: 600px) {
+  .ncf-row { grid-template-columns: 1fr; }
+  .netlify-contact-form { padding: 24px 20px; }
+}
