@@ -209,6 +209,9 @@ html:not(.js) .experience-role h3 { opacity: 1 !important; transform: none !impo
 }
 .project-card-link { margin-left: auto; font-size: 11px; color: #8b4459; text-decoration: none; }
 .project-card-link:hover { text-decoration: underline; }
+/* When there are two links (Live + GitHub), keep them together on the right */
+.project-card-tags a.project-card-link + a.project-card-link { margin-left: 8px; }
+.project-card-tags:has(a.project-card-link + a.project-card-link) a.project-card-link:first-of-type { margin-left: auto; }
 
 html[data-theme="dark"] .project-card { border-color: #ffffff14; background: linear-gradient(158deg, #1c191f, #171519); }
 html[data-theme="dark"] .project-card h3 { color: #efe7ec; }
@@ -309,3 +312,10 @@ html[data-theme="dark"] .achievement-card-index { color: #ce90a5; }
 /* Keep both name words inside their grid columns: the +11% canvas overhang was
    clipping the last letter of a longer surname. */
 .hero-name .tech-text { width: 100%; left: 0; }
+
+/* Reduce the gap between "Amit" and "Prasad". */
+.hero-name { column-gap: 0% !important; grid-template-columns: 47% 53% !important; }
+
+/* Prevent the large proficiency title from overflowing behind the category list. */
+.stack-proficiency { overflow: hidden; }
+.stack-proficiency-title h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

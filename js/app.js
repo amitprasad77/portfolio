@@ -1053,7 +1053,8 @@
     Frontend: [["React", 92], ["Next.js", 90], ["TypeScript", 88], ["Tailwind CSS", 84]],
     "Backend & Data": [["Node.js", 86], ["FastAPI", 85], ["PostgreSQL", 84], ["MongoDB", 80]],
     "AI & Agents": [["OpenAI API", 86], ["RAG pipelines", 84], ["LiteLLM", 82], ["Langfuse", 78]],
-    "DevOps & Cloud": [["Git", 90], ["Docker", 84], ["AWS", 80]]
+    "DevOps & Cloud": [["Git", 90], ["GitHub", 90], ["Docker", 84], ["AWS", 80], ["Jira", 78], ["Datadog", 76], ["Splunk", 72]],
+    "Data Analytics": [["Pandas", 88], ["NumPy", 85], ["Matplotlib", 82], ["Power BI", 78], ["Tableau", 75], ["Scikit-learn", 80]]
   };
 
   (function stack() {
@@ -1070,7 +1071,7 @@
     const centerCount = $(".stack-sphere-core text", section);
     const sectors = $$(".stack-sector", section);
     const guides = $$(".stack-guide", section);
-    const disciplineKeys = ["mobile", "frontend", "backend", "ai", "tools"];
+    const disciplineKeys = ["mobile", "frontend", "backend", "ai", "tools", "data"];
     const points = $$(".stack-point", section);
     // Node coordinates measured from the live site: every discipline rotates the
     // tool dots into its own arrangement around the sphere.
@@ -1156,6 +1157,26 @@
         [252.242, 187.302]
       ],
       tools: [
+        [357.892, 209.644],
+        [354.46, 151.219],
+        [430.239, 213.872],
+        [499.028, 215.692],
+        [519.364, 214.746],
+        [522.97, 289.263],
+        [541.096, 308.762],
+        [525.019, 382.287],
+        [505.426, 431.996],
+        [484.004, 427.305],
+        [449.687, 480.703],
+        [399.947, 479.2],
+        [331.908, 502.736],
+        [367.19, 437.229],
+        [294.852, 443.192],
+        [296.656, 372.501],
+        [238.605, 329.207],
+        [333.962, 305.321]
+      ],
+      data: [
         [357.892, 209.644],
         [354.46, 151.219],
         [430.239, 213.872],
@@ -1268,7 +1289,17 @@
       });
     });
 
-    // Toolbox chips select a single tool and announce it as pressed.
+    // Toolbox chips select a single tool, announce it as pressed,
+    // and also switch the active category to match the chip's colour.
+    const colorToCategoryIndex = {
+      "#8b5cf6": 0, // Languages
+      "#3498ee": 1, // Frontend
+      "#28b893": 2, // Backend & Data
+      "#f87935": 3, // AI & Agents
+      "#e05d91": 4, // DevOps & Cloud
+      "#f0a500": 5  // Data Analytics
+    };
+
     tools.forEach((tool) => {
       tool.addEventListener("click", () => {
         tools.forEach((other) => {
@@ -1277,6 +1308,13 @@
         });
         tool.classList.add("is-selected");
         tool.setAttribute("aria-pressed", "true");
+
+        // Activate the matching category so the globe and ratings update.
+        const color = tool.style.getPropertyValue("--tool-color").trim().toLowerCase();
+        const idx = colorToCategoryIndex[color];
+        if (idx !== undefined && categories[idx]) {
+          activateCategory(categories[idx]);
+        }
       });
     });
 
