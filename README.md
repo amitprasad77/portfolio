@@ -2,7 +2,7 @@
 
 My personal portfolio site — a static, no-build recreation of the animated layout I liked, filled with my own work: experience, toolkit, open-source repos and projects, plus an achievements section.
 
-Live site: deployed on Netlify (auto-deploys from `main`).
+Live site: <https://amitprasad.netlify.app/> (deployed on Netlify, auto-deploys from `main`).
 
 ## Stack
 
